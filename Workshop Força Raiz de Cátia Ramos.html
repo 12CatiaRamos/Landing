@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light" style=""><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop FORÇA RAIZ — Cátia Ramos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+      :root {
+        --color-gold: #c9a84c;
+        --color-gold-light: #e8c96d;
+        --color-burgundy: #6b1d2a;
+        --color-burgundy-dark: #4a121b;
+        --color-earth: #8b5a2b;
+        --color-beige: #f9f5f0;
+        --color-beige-dark: #ebe5db;
+        --color-text: #2c2c2c;
+        --font-serif: 'Cormorant Garamond', serif;
+        --font-sans: 'Montserrat', sans-serif;
+        --shadow-card: 0 10px 30px rgba(107, 29, 42, 0.08);
+        --radius-card: 16px;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--color-text);
+        background-color: #fff;
+        line-height: 1.6;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        color: var(--color-burgundy);
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Utility Classes */
+      .text-center {
+        text-align: center;
+      }
+      .text-gold {
+        color: var(--color-gold);
+      }
+      .text-burgundy {
+        color: var(--color-burgundy);
+      }
+      .bg-beige {
+        background-color: var(--color-beige);
+      }
+      .bg-white {
+        background-color: white;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
+        border: none;
+        color: white;
+        padding: 16px 40px;
+        font-size: 1.1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        font-family: var(--font-sans);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        text-decoration: none;
+        box-shadow: 0 4px 15px rgba(107, 29, 42, 0.3);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(107, 29, 42, 0.4);
+        background: var(--color-burgundy);
+      }
+
+      /* Hero Section */
+      .hero {
+        background:
+          linear-gradient(rgba(249, 245, 240, 0.9), rgba(249, 245, 240, 0.95)),
+          url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--color-burgundy), var(--color-gold), var(--color-burgundy));
+      }
+
+      .badge {
+        background-color: var(--color-gold);
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: inline-block;
+        margin-bottom: 20px;
+        font-weight: 600;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+        background: linear-gradient(45deg, var(--color-burgundy), #8b2635);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+        color: var(--color-earth);
+        font-style: italic;
+        font-weight: 400;
+        margin-bottom: 2rem;
+      }
+
+      .hero .tagline {
+        font-size: 1.4rem;
+        color: var(--color-text);
+        margin: 30px 0;
+        font-weight: 500;
+      }
+
+      .hero-details {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+        font-size: 0.9rem;
+        color: var(--color-earth);
+        flex-wrap: wrap;
+      }
+
+      .hero-details span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Section Styling */
+      section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--color-burgundy);
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-family: var(--font-sans);
+        color: var(--color-earth);
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        border-bottom: 4px solid var(--color-gold);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+      }
+
+      .icon-circle {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(201, 168, 76, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: var(--color-burgundy);
+        font-size: 1.5rem;
+      }
+
+      /* Program */
+      .program-timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .program-item {
+        background: white;
+        border-radius: var(--radius-card);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        border-left: 5px solid var(--color-burgundy);
+        position: relative;
+      }
+
+      .program-item h3 {
+        color: var(--color-burgundy);
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+      }
+
+      .session-tag {
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        color: var(--color-gold);
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: block;
+      }
+
+      /* Profile List */
+      .check-list {
+        list-style: none;
+        padding: 0;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .check-list li {
+        position: relative;
+        padding-left: 40px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .check-list li::before {
+        content: '✨';
+        position: absolute;
+        left: 0;
+        top: 2px;
+        color: var(--color-gold);
+      }
+
+      /* Testimonials */
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .testimonial {
+        background: var(--color-beige);
+        padding: 30px;
+        border-radius: var(--radius-card);
+        text-align: center;
+        font-style: italic;
+      }
+
+      .testimonial p {
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      .testimonial strong {
+        display: block;
+        font-family: var(--font-sans);
+        color: var(--color-burgundy);
+        font-style: normal;
+      }
+
+      /* About */
+      .about-section {
+        background-color: var(--color-burgundy);
+        color: white;
+        padding: 80px 20px;
+      }
+
+      .about-content h2 {
+        color: var(--color-gold);
+      }
+
+      .about-content p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Pricing */
+      .pricing-box {
+        background: white;
+        border: 2px solid var(--color-gold);
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+        box-shadow: 0 20px 40px rgba(201, 168, 76, 0.2);
+        position: relative;
+      }
+
+      .pricing-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-burgundy);
+        color: white;
+        padding: 5px 20px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+      }
+
+      .price {
+        font-size: 3.5rem;
+        font-family: var(--font-serif);
+        color: var(--color-burgundy);
+        line-height: 1;
+        margin: 20px 0;
+      }
+
+      .price span {
+        font-size: 1.2rem;
+        color: #888;
+        font-family: var(--font-sans);
+      }
+
+      /* Decorative Divider */
+      .divider-gold {
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+        width: 100%;
+        max-width: 300px;
+        margin: 40px auto;
+      }
+    </style>
+  </head>
+  <body style="">
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="container"><span class="badge">Masterclass Exclusivo · Edição 2026</span><h1>FORÇA RAIZ</h1>
+        <h2>Desperta a Mulher que és!</h2>
+
+        <p style="font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 10px">
+          Por Cátia Ramos · Coach &amp; Mentora
+        </p>
+
+        <div class="divider-gold"></div>
+
+        <p class="tagline">"Não estás perdida. Estás a despertar."</p>
+
+        <div class="hero-details">
+          <span>🗓️ Data: 18 de Abril</span>
+          <span>⏰ 10h30 (Lisboa)</span>
+          <span>💻 Online e Ao Vivo</span>
+        </div>
+
+        <a href="#inscricao" class="btn-primary">Quero transformar a minha vida</a>
+      </div>
+    </header>
+
+    <!-- Proposta de Valor -->
+    <section class="bg-white">
+      <div class="container">
+        <div style="max-width: 700px; margin: 0 auto; text-align: center">
+          <h2 class="section-title">Estás cansada de ser forte o tempo todo?</h2>
+          <p style="font-size: 1.2rem; color: #555; margin-bottom: 40px">
+            Muitas de nós vive no piloto automático, a cuidar de todos — filhos, carreira, casa, parceiro — e deixámos
+            de lado a pessoa mais importante: <strong>nós mesmas</strong>.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <div class="feature-card text-center">
+            <div class="icon-circle" style="margin: 0 auto 20px">🌿</div>
+            <h3>Autoconhecimento</h3>
+            <p>Parares de viver a vida que esperam de ti e começares a viver a tua verdade.</p>
+          </div>
+          <div class="feature-card text-center">
+            <div class="icon-circle" style="margin: 0 auto 20px">🔥</div>
+            <h3>Força Interior</h3>
+            <p>Reconectar com a energia feminina que não pede licença para existir.</p>
+          </div>
+          <div class="feature-card text-center">
+            <div class="icon-circle" style="margin: 0 auto 20px">✨</div>
+            <h3>Reconstrução</h3>
+            <p>Criar rotinas e hábitos que não te esgotam, mas te nutrem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Para Quem É -->
+    <section class="bg-beige">
+      <div class="container">
+        <h2 class="section-title">Esta Masterclass é para ti se...</h2>
+        <p class="section-subtitle">Tu sentes o chamado para mudar, mas não sabes por onde começar.</p>
+
+        <ul class="check-list">
+          <li>Sentes que te perdeste no meio de tantos papéis e obrigações.</li>
+          <li>Tens tudo para ser feliz, mas sentes um vazio e uma desconexão interna.</li>
+          <li>A tua rotina consome-te e não tens tempo para olhar para ti.</li>
+          <li>Desejas resgatar a tua autoestima e olhar-te ao espelho com amor.</li>
+          <li>Queres sair do modo "sobrevivência" e começar a viver com propósito.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Transformação -->
+    <section class="bg-white">
+      <div class="container">
+        <h2 class="section-title">O Que Vais Transformar</h2>
+        <div class="card-grid">
+          <div class="feature-card">
+            <h3>🔍 Clareza</h3>
+            <p>Vais entender exatamente o que te bloqueia e como sair desse ciclo.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🛡️ Limites</h3>
+            <p>Aprenderás a dizer "não" aos outros para dizeres um grande "sim" a ti mesma.</p>
+          </div>
+          <div class="feature-card">
+            <h3>💖 Amor Próprio</h3>
+            <p>Trocar a autocrítica constante pelo autoacolhimento.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🧭 Direção</h3>
+            <p>Um plano prático para a tua rotina que honra a tua energia feminina.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🦋 Leveza</h3>
+            <p>Libertar o peso das expectativas e da culpa que carregas.</p>
+          </div>
+          <div class="feature-card">
+            <h3>🤝 Tribo</h3>
+            <p>Sentires que não estás sozinha nesta jornada de renascimento.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programa -->
+    <section class="bg-beige">
+      <div class="container">
+        <h2 class="section-title">O Teu Caminho de Retorno</h2>
+        <p class="section-subtitle">Masterclass ao vivo (2h).</p>
+
+        <div class="program-timeline">
+          <div class="program-item">
+            <span class="session-tag">01</span>
+            <h3>Quem sou eu, afinal?</h3>
+            <p>
+              Um mergulho no autoconhecimento profundo. Vamos despir as camadas, os rótulos e as máscaras para encontrar
+              a tua essência genuína que ficou esquecida.
+            </p>
+          </div>
+
+          <div class="program-item">
+            <span class="session-tag">02</span>
+            <h3>As minhas raízes, a minha força</h3>
+            <p>
+              Identificar padrões familiares e crenças limitantes. Vamos trabalhar a tua história não como um peso, mas
+              como a fonte da tua maior força. Onde há raiz, há crescimento.
+            </p>
+          </div>
+
+          <div class="program-item">
+            <span class="session-tag">&nbsp;03</span>
+            <h3>A mulher que escolho ser</h3>
+            <p>
+              A reconstrução prática. Criação de novos hábitos, rituais matinais e noturnos, e o desenho do teu novo
+              capítulo de vida com intencionalidade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodologia e Bônus -->
+    <section class="bg-white">
+      <div class="container">
+        <div class="grid">
+          <div>
+            <h2 style="color: var(--color-burgundy); margin-bottom: 20px">Como Vamos Trabalhar</h2>
+            <ul style="padding-left: 20px; line-height: 2">
+              <li>Dinâmicas vivenciais ao vivo (Zoom)</li>
+              <li>Exercícios práticos de escrita&nbsp;</li>
+              <li>Journaling guiado para desbloqueio</li>
+              <li>Meditações de reconexão</li>
+              <li>Espaço seguro de partilha</li>
+            </ul>
+          </div>
+          <div style="
+              background: var(--color-beige);
+              padding: 30px;
+              border-radius: 20px;
+              border: 1px solid var(--color-gold);
+            ">
+            <h3 class="text-gold" style="margin-top: 0">🎁 Bônus Exclusivos</h3>
+            <ul style="list-style: none; padding: 0">
+              <li style="margin-bottom: 15px; border-bottom: 1px dashed #ccc; padding-bottom: 10px">
+                <strong>📓 Guia "Conhece-te a ti mesma."</strong>&nbsp;<small>PDF&nbsp;</small></li>
+              <li style="margin-bottom: 15px; border-bottom: 1px dashed #ccc; padding-bottom: 10px">
+                <strong>💬 Suporte&nbsp; de Apoio</strong>&nbsp;D<small>urante 30 dias para suporte.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="bg-beige">
+      <div class="container">
+        <h2 class="section-title">O Que Dizem Elas</h2>
+        <div class="testimonial-grid">
+          <div class="testimonial">
+            <p>
+              "Eu achava que o problema era o meu trabalho ou o meu casamento. A masterclass da Cátia mostrou-me que eu
+              precisava de voltar para mim. Foi libertador."
+            </p>
+            <strong>— Ana Sofia, 34 anos</strong>
+          </div>
+          <div class="testimonial">
+            <p>
+              "A Cátia tem uma doçura firme. Senti-me acolhida desde o primeiro minuto. Ganhei mais clareza que não tinha há anos."
+            </p>
+            <strong>— Maria João, 41 anos</strong>
+          </div>
+          <div class="testimonial">
+            <p>
+              "Recomendo a todas as mulheres. Não é só uma masterclass, é um abraço na alma. As ferramentas de rotina mudaram
+              as minhas manhãs."
+            </p>
+            <strong>— Inês C., 29 anos</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about-section">
+      <div class="container">
+        <div class="about-content text-center" style="max-width: 800px; margin: 0 auto">
+          <h2><span style="color: rgb(244, 218, 88);">Olá, eu sou a Cátia Ramos</span></h2>
+          <p><span style="color: rgb(255, 255, 255);">
+            Sou Coach, Mentora e, acima de tudo, uma mulher que também já teve de se reconstruir. A minha missão é guiar
+            mulheres como tu no caminho de volta a si mesmas, através do autoconhecimento, da criação de hábitos
+            conscientes e do resgate da força feminina.</span>
+          </p>
+          <br>
+          <p><span style="color: rgb(255, 255, 255);">Acredito que quando uma mulher cura as suas raízes, ela floresce e transforma tudo à sua volta.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="bg-white" id="inscricao">
+      <div class="container">
+        <div class="pricing-box">
+          <span class="pricing-badge">Vagas Limitadas</span>
+          <h2 style="margin-bottom: 10px">Garante o Teu Lugar</h2>
+          <p>O investimento em ti que vai mudar a tua jornada.</p>
+
+          <div class="price">47€ <span style="font-size: 1rem; text-decoration: line-through; color: #ccc">97€</span>
+          </div>
+          <p style="color: var(--color-burgundy); font-weight: 600; margin-bottom: 30px">
+            Preço Early Bird até 10 de Abril</p>
+
+          <ul style="text-align: left; margin-bottom: 30px; font-size: 0.95rem; color: #555">
+            <li>✅ Acesso à Masterclass Ao Vivo</li>
+            <li>✅ Apoio durante 30 dias</li>
+            <li>✅ Todos os Bônus incluídos</li>
+          </ul>
+
+          <a href="#" class="btn-primary" style="width: 100%">Inscrever-me Agora</a>
+          <p style="font-size: 0.8rem; margin-top: 15px; color: #999">
+            Pagamento Mbway</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="background-color: var(--color-text); color: #888; padding: 40px 0; text-align: center; font-size: 0.8rem">
+      <div class="container">
+        <p>© 2026 Cátia Ramos Coaching. Todos os direitos reservados.</p>
+        <p>Termos de Uso | Política de Privacidade</p>
+      </div>
+    </footer>
+  
+
+</body></html>
